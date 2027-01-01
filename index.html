@@ -1153,6 +1153,13 @@
     renderPengujiSelect();
     renderTable();
     pullFromSheets(false);
+
+    // Otomatis tarik data terbaru dari Google Sheets setiap 15 detik
+    setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        pullFromSheets(false);
+      }
+    }, 15000);
   </script>
 </body>
 </html>
